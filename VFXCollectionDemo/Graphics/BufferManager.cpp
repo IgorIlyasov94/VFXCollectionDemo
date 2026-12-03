@@ -116,10 +116,14 @@ Graphics::BufferAllocation Graphics::BufferManager::Allocate(ID3D12Device* devic
 		state = D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE;
 	else
 		state = D3D12_RESOURCE_STATE_COPY_DEST;
-	
+
+	auto initialState = (state == D3D12_RESOURCE_STATE_GENERIC_READ ||
+		state == D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE) ?
+		state : D3D12_RESOURCE_STATE_COMMON;
+
 	ID3D12Resource* resource{};
 	auto hResult = device->CreateCommittedResource(&heapProperties, flags, &resourceDesc,
-		state, nullptr, IID_PPV_ARGS(&resource));
+		initialState, nullptr, IID_PPV_ARGS(&resource));
 
 	allocation.resource = new Resources::GPUResource(resource, state);
 
