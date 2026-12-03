@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../DirectX12Includes.h"
-#include "../Resources/IResource.h"
-#include "../VertexFormat.h"
+#include "Graphics/DirectX12Includes.h"
+#include "Graphics/Resources/IResource.h"
+#include "Graphics/VertexFormat.h"
 #include "Material.h"
 
 namespace Graphics::Assets

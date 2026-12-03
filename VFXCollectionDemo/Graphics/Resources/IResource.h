@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../DirectX12Includes.h"
-#include "../DescriptorManager.h"
+#include "Graphics/DirectX12Includes.h"
+#include "Graphics/DescriptorManager.h"
 #include "GPUResource.h"
 
 namespace Graphics::Resources

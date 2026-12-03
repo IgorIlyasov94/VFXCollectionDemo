@@ -1,9 +1,9 @@
 #include "PostProcessManager.h"
 #include "MeshObject.h"
 
-#include "../../../Graphics/Assets/MaterialBuilder.h"
-#include "../../../Graphics/Assets/ComputeObjectBuilder.h"
-#include "../../../Graphics/Assets/Loaders/DDSLoader.h"
+#include "Graphics/Assets/MaterialBuilder.h"
+#include "Graphics/Assets/ComputeObjectBuilder.h"
+#include "Graphics/Assets/Loaders/DDSLoader.h"
 
 using namespace Graphics::Resources;
 using namespace Graphics::Assets;

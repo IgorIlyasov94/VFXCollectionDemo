@@ -1,6 +1,6 @@
 #include "DirectX12Renderer.h"
 #include "DirectX12Utilities.h"
-#include "../Common/Window.h"
+#include "Common/Window.h"
 
 Graphics::DirectX12Renderer::DirectX12Renderer(const RECT& windowPlacement, HWND windowHandler, bool _isFullscreen)
     : commandManager(nullptr), descriptorManager(nullptr), commandQueueId{},

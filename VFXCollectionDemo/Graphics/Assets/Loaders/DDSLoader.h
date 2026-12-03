@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../Resources/IResourceDesc.h"
+#include "Graphics/Resources/IResourceDesc.h"
 
 namespace Graphics::Assets::Loaders
 {

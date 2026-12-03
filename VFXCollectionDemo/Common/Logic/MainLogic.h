@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../../Includes.h"
+#include "Includes.h"
 #include "SceneManager.h"
-#include "../../Graphics/DirectX12Renderer.h"
+#include "Graphics/DirectX12Renderer.h"
 
 namespace Common::Logic
 {

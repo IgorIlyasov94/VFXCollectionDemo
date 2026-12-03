@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../DirectX12Includes.h"
-#include "../VertexFormat.h"
+#include "Graphics/DirectX12Includes.h"
+#include "Graphics/VertexFormat.h"
 
 namespace Graphics::Assets
 {

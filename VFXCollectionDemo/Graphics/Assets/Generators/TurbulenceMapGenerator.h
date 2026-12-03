@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../../DirectX12Includes.h"
-#include "../../Resources/IResourceDesc.h"
+#include "Graphics/DirectX12Includes.h"
+#include "Graphics/Resources/IResourceDesc.h"
 
 namespace Graphics::Assets::Generators
 {

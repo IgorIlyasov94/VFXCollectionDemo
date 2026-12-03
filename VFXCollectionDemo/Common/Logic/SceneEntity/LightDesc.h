@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../../../Includes.h"
-#include "../../../Graphics/Resources/ResourceManager.h"
+#include "Includes.h"
+#include "Graphics/Resources/ResourceManager.h"
 
 namespace Common::Logic::SceneEntity
 {

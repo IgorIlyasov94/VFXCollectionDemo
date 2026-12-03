@@ -8,7 +8,7 @@
 #include "RWTextureFactory.h"
 #include "TextureFactory.h"
 #include "VertexBufferFactory.h"
-#include "../DirectX12Utilities.h"
+#include "Graphics/DirectX12Utilities.h"
 
 Graphics::Resources::ResourceManager::ResourceManager(DescriptorManager* descriptorManager, BufferManager* bufferManager,
 	TextureManager* textureManager)

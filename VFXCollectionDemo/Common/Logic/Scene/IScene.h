@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../../../Includes.h"
-#include "../../../Graphics/DirectX12Includes.h"
-#include "../../../Graphics/DirectX12Renderer.h"
+#include "Includes.h"
+#include "Graphics/DirectX12Includes.h"
+#include "Graphics/DirectX12Renderer.h"
 
 namespace Common::Logic::Scene
 {

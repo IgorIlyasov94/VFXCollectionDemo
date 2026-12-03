@@ -1,12 +1,12 @@
 #include "Scene_0_Lux.h"
-#include "../SceneEntity/MeshObject.h"
-#include "../SceneEntity/VFXLux.h"
-#include "../SceneEntity/VFXLuxSparkles.h"
-#include "../SceneEntity/VFXLuxDistorters.h"
-#include "../../../Graphics/Assets/MaterialBuilder.h"
-#include "../../../Graphics/Assets/Loaders/DDSLoader.h"
-#include "../../../Graphics/Assets/Generators/NoiseGenerator.h"
-#include "../../../Graphics/Assets/Generators/TurbulenceMapGenerator.h"
+#include "Common/Logic/SceneEntity/MeshObject.h"
+#include "Common/Logic/SceneEntity/VFXLux.h"
+#include "Common/Logic/SceneEntity/VFXLuxSparkles.h"
+#include "Common/Logic/SceneEntity/VFXLuxDistorters.h"
+#include "Graphics/Assets/MaterialBuilder.h"
+#include "Graphics/Assets/Loaders/DDSLoader.h"
+#include "Graphics/Assets/Generators/NoiseGenerator.h"
+#include "Graphics/Assets/Generators/TurbulenceMapGenerator.h"
 
 using namespace DirectX;
 using namespace Graphics::Assets;

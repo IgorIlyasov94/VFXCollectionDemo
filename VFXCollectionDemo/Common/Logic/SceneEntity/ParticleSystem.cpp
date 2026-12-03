@@ -1,7 +1,7 @@
 #include "ParticleSystem.h"
-#include "../../../Graphics/Assets/ComputeObjectBuilder.h"
-#include "../../../Graphics/Assets/Loaders/HLSLLoader.h"
-#include "../../Utilities.h"
+#include "Graphics/Assets/ComputeObjectBuilder.h"
+#include "Graphics/Assets/Loaders/HLSLLoader.h"
+#include "Common/Utilities.h"
 
 using namespace Graphics;
 using namespace Graphics::Resources;

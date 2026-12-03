@@ -1,5 +1,5 @@
 #include "DepthStencilFactory.h"
-#include "../DirectX12Utilities.h"
+#include "Graphics/DirectX12Utilities.h"
 
 Graphics::Resources::DepthStencilFactory::DepthStencilFactory(TextureManager* textureManager, DescriptorManager* descriptorManager)
 	: _textureManager(textureManager), _descriptorManager(descriptorManager)

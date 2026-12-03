@@ -1,5 +1,5 @@
 #include "TextureFactory.h"
-#include "../DirectX12Utilities.h"
+#include "Graphics/DirectX12Utilities.h"
 
 Graphics::Resources::TextureFactory::TextureFactory(TextureManager* textureManager, DescriptorManager* descriptorManager)
 	: _textureManager(textureManager), _descriptorManager(descriptorManager)

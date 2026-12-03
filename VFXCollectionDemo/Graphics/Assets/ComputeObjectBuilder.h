@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../DirectX12Includes.h"
-#include "../Resources/IResource.h"
+#include "Graphics/DirectX12Includes.h"
+#include "Graphics/Resources/IResource.h"
 #include "ComputeObject.h"
 
 namespace Graphics::Assets

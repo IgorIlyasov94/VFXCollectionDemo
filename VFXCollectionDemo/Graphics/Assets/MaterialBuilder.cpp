@@ -1,5 +1,5 @@
 #include "MaterialBuilder.h"
-#include "../DirectX12Utilities.h"
+#include "Graphics/DirectX12Utilities.h"
 
 Graphics::Assets::MaterialBuilder::MaterialBuilder()
 	: vertexShader{}, hullShader{}, domainShader{}, geometryShader{}, amplificationShader{}, meshShader{}, pixelShader{},

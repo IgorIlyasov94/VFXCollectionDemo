@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../../../Includes.h"
-#include "../../../Graphics/DirectX12Renderer.h"
+#include "Includes.h"
+#include "Graphics/DirectX12Renderer.h"
 #include "LightDesc.h"
 
 namespace Common::Logic::SceneEntity

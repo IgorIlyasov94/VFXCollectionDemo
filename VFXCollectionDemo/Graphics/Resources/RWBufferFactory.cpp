@@ -1,5 +1,5 @@
 #include "RWBufferFactory.h"
-#include "../DirectX12Utilities.h"
+#include "Graphics/DirectX12Utilities.h"
 
 Graphics::Resources::RWBufferFactory::RWBufferFactory(BufferManager* bufferManager, DescriptorManager* descriptorManager)
 	: _bufferManager(bufferManager), _descriptorManager(descriptorManager)

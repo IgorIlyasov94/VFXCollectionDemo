@@ -1,7 +1,7 @@
 #include "VFXLuxDistorters.h"
-#include "../SceneEntity/ParticleSystem.h"
-#include "../../../Graphics/Assets/MaterialBuilder.h"
-#include "../../../Graphics/Assets/Loaders/DDSLoader.h"
+#include "Common/Logic/SceneEntity/ParticleSystem.h"
+#include "Graphics/Assets/MaterialBuilder.h"
+#include "Graphics/Assets/Loaders/DDSLoader.h"
 
 using namespace Graphics::Assets;
 using namespace Graphics::Resources;

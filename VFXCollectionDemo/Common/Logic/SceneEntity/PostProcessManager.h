@@ -1,13 +1,13 @@
 #pragma once
 
-#include "../../../Includes.h"
+#include "Includes.h"
 #include "Camera.h"
 #include "LightingSystem.h"
 #include "FSR.h"
-#include "../../../Graphics/DirectX12Renderer.h"
-#include "../../../Graphics/Assets/Material.h"
-#include "../../../Graphics/Assets/ComputeObject.h"
-#include "../../../Graphics/Assets/Mesh.h"
+#include "Graphics/DirectX12Renderer.h"
+#include "Graphics/Assets/Material.h"
+#include "Graphics/Assets/ComputeObject.h"
+#include "Graphics/Assets/Mesh.h"
 
 namespace Common::Logic::SceneEntity
 {
