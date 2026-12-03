@@ -79,6 +79,7 @@ StyleCopReport.xml
 *.ilk
 *.meta
 *.obj
+!/VFXCollectionDemo/Resources/Meshes/*.obj
 *.iobj
 *.pch
 *.pdb
