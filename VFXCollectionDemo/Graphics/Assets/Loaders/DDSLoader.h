@@ -106,6 +106,8 @@ namespace Graphics::Assets::Loaders
 		static constexpr uint32_t DDSCAPS2_CUBEMAP_NEGATIVEZ = 0x8000u;
 		static constexpr uint32_t DDSCAPS2_VOLUME = 0x200000u;
 
+		static constexpr uint32_t DDS_RESOURCE_MISC_TEXTURECUBE = 0x4u;
+
 		static constexpr uint32_t DDPF_ALPHAPIXELS = 0x1u;
 		static constexpr uint32_t DDPF_ALPHA = 0x2u;
 		static constexpr uint32_t DDPF_FOURCC = 0x4u;

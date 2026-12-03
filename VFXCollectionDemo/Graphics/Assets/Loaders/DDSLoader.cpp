@@ -58,7 +58,7 @@ void Graphics::Assets::Loaders::DDSLoader::Load(const std::filesystem::path& fil
         }
         else if (textureDesc.dimension == D3D12_RESOURCE_DIMENSION_TEXTURE2D)
         {
-            if ((headerDXT10.miscFlag & D3D11_RESOURCE_MISC_TEXTURECUBE) > 0u)
+            if ((headerDXT10.miscFlag & DDS_RESOURCE_MISC_TEXTURECUBE) > 0u)
                 if (arraySize > 1u)
                     textureDesc.srvDimension = D3D12_SRV_DIMENSION_TEXTURECUBEARRAY;
                 else
