@@ -1,5 +1,5 @@
 #include "RaytracingShaderRecord.h"
-#include "../../DirectX12Includes.h"
+#include "Graphics/DirectX12Includes.h"
 
 Graphics::Assets::Raytracing::RaytracingShaderRecord::RaytracingShaderRecord()
 {

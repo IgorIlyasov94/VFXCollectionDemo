@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../Includes.h"
+#include "Includes.h"
 #include "WindowProcedure.h"
 #include "Window.h"
 #include "Logic/MainLogic.h"

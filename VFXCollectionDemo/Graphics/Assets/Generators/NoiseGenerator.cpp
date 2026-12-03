@@ -1,6 +1,6 @@
 #include "NoiseGenerator.h"
-#include "../../../Common/Utilities.h"
-#include "../../DirectX12Includes.h"
+#include "Common/Utilities.h"
+#include "Graphics/DirectX12Includes.h"
 #include "GeneratorUtilities.h"
 
 using namespace Common;

@@ -1,9 +1,9 @@
 #pragma once
 
-#include "../DirectX12Includes.h"
-#include "../Resources/IResource.h"
-#include "../BufferManager.h"
-#include "../Resources/ResourceManager.h"
+#include "Graphics/DirectX12Includes.h"
+#include "Graphics/Resources/IResource.h"
+#include "Graphics/BufferManager.h"
+#include "Graphics/Resources/ResourceManager.h"
 #include "Raytracing/RaytracingShaderTable.h"
 #include "Mesh.h"
 #include "RaytracingObject.h"

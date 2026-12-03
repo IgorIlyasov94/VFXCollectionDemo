@@ -1,9 +1,9 @@
 #pragma once
 
-#include "../../../Includes.h"
-#include "../../../Graphics/Assets/Material.h"
-#include "../../../Graphics/Assets/Mesh.h"
-#include "../../../Graphics/DirectX12Renderer.h"
+#include "Includes.h"
+#include "Graphics/Assets/Material.h"
+#include "Graphics/Assets/Mesh.h"
+#include "Graphics/DirectX12Renderer.h"
 #include "LightingSystem.h"
 #include "Camera.h"
 

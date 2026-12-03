@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../DirectX12Includes.h"
+#include "Graphics/DirectX12Includes.h"
 #include "IResource.h"
 #include "IResourceDesc.h"
 

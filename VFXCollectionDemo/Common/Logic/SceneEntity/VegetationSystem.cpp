@@ -1,11 +1,11 @@
 #include "VegetationSystem.h"
 #include "LightingSystem.h"
 #include "PostProcessManager.h"
-#include "../../../Graphics/Assets/MaterialBuilder.h"
-#include "../../../Graphics/Assets/Loaders/OBJLoader.h"
-#include "../../../Graphics/Assets/Loaders/DDSLoader.h"
-#include "../../../Graphics/Assets/GeometryUtilities.h"
-#include "../../Utilities.h"
+#include "Graphics/Assets/MaterialBuilder.h"
+#include "Graphics/Assets/Loaders/OBJLoader.h"
+#include "Graphics/Assets/Loaders/DDSLoader.h"
+#include "Graphics/Assets/GeometryUtilities.h"
+#include "Common/Utilities.h"
 
 using namespace DirectX;
 using namespace DirectX::PackedVector;

@@ -1,5 +1,5 @@
 #include "RaytracingShaderTable.h"
-#include "../../DirectX12Includes.h"
+#include "Graphics/DirectX12Includes.h"
 
 Graphics::Assets::Raytracing::RaytracingShaderTable::RaytracingShaderTable()
 	: rayGenerationShaderRecord{}, hitGroupShaderRecordStride(0ull), missShaderRecordStride(0ull)

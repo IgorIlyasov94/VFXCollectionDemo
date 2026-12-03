@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../Includes.h"
+#include "Includes.h"
 #include "Logic/MainLogic.h"
 
 namespace Common

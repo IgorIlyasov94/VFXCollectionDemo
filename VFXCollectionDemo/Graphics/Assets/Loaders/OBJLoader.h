@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../MeshDesc.h"
+#include "Graphics/Assets/MeshDesc.h"
 
 namespace Graphics::Assets::Loaders
 {

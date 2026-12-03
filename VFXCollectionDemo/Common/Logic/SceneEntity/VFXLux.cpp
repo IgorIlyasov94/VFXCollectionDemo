@@ -1,6 +1,6 @@
 #include "VFXLux.h"
-#include "../../../Graphics/Assets/MaterialBuilder.h"
-#include "../../../Graphics/Assets/Loaders/DDSLoader.h"
+#include "Graphics/Assets/MaterialBuilder.h"
+#include "Graphics/Assets/Loaders/DDSLoader.h"
 
 using namespace DirectX;
 using namespace Graphics;

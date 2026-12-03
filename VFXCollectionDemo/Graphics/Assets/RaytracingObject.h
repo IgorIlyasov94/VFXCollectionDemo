@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../DirectX12Includes.h"
-#include "../BufferManager.h"
+#include "Graphics/DirectX12Includes.h"
+#include "Graphics/BufferManager.h"
 #include "Material.h"
 
 namespace Graphics::Assets

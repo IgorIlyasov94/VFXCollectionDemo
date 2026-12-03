@@ -1,5 +1,5 @@
 #include "OBJLoader.h"
-#include "../GeometryUtilities.h"
+#include "Graphics/Assets/GeometryUtilities.h"
 
 void Graphics::Assets::Loaders::OBJLoader::Load(std::filesystem::path filePath, bool recalculateNormals, bool addTangents,
 	MeshDesc& meshDesc, std::vector<uint8_t>& verticesData, std::vector<uint8_t>& indicesData)

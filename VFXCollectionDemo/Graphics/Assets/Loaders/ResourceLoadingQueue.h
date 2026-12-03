@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../Resources/ResourceManager.h"
+#include "Graphics/Resources/ResourceManager.h"
 
 namespace Graphics::Assets::Loaders
 {

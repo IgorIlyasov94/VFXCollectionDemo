@@ -1,18 +1,18 @@
 #pragma once
 
-#include "../../../Includes.h"
+#include "Includes.h"
 
-#include "../SceneEntity/IDrawable.h"
+#include "Common/Logic/SceneEntity/IDrawable.h"
 
-#include "../../../Graphics/Assets/Mesh.h"
-#include "../../../Graphics/Assets/Material.h"
+#include "Graphics/Assets/Mesh.h"
+#include "Graphics/Assets/Material.h"
 
-#include "../../../Common/Logic/SceneEntity/PostProcessManager.h"
+#include "Common/Logic/SceneEntity/PostProcessManager.h"
 
-#include "../SceneEntity/Camera.h"
-#include "../SceneEntity/Terrain.h"
-#include "../SceneEntity/VegetationSystem.h"
-#include "../SceneEntity/LightingSystem.h"
+#include "Common/Logic/SceneEntity/Camera.h"
+#include "Common/Logic/SceneEntity/Terrain.h"
+#include "Common/Logic/SceneEntity/VegetationSystem.h"
+#include "Common/Logic/SceneEntity/LightingSystem.h"
 
 #include "IScene.h"
 

@@ -1,8 +1,8 @@
 #include "Terrain.h"
-#include "../../../Graphics/Assets/MaterialBuilder.h"
-#include "../../../Graphics/Assets/Loaders/OBJLoader.h"
-#include "../../../Graphics/Assets/Loaders/DDSLoader.h"
-#include "../../../Graphics/Assets/GeometryUtilities.h"
+#include "Graphics/Assets/MaterialBuilder.h"
+#include "Graphics/Assets/Loaders/OBJLoader.h"
+#include "Graphics/Assets/Loaders/DDSLoader.h"
+#include "Graphics/Assets/GeometryUtilities.h"
 #include "LightingSystem.h"
 #include "PostProcessManager.h"
 

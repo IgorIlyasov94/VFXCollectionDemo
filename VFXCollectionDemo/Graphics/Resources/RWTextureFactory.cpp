@@ -1,5 +1,5 @@
 #include "RWTextureFactory.h"
-#include "../DirectX12Utilities.h"
+#include "Graphics/DirectX12Utilities.h"
 
 Graphics::Resources::RWTextureFactory::RWTextureFactory(TextureManager* textureManager, DescriptorManager* descriptorManager)
 	: _textureManager(textureManager), _descriptorManager(descriptorManager)

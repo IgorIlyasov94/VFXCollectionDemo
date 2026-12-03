@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../DirectX12Includes.h"
-#include "../DescriptorManager.h"
-#include "../BufferManager.h"
+#include "Graphics/DirectX12Includes.h"
+#include "Graphics/DescriptorManager.h"
+#include "Graphics/BufferManager.h"
 #include "IResourceFactory.h"
 
 namespace Graphics::Resources
