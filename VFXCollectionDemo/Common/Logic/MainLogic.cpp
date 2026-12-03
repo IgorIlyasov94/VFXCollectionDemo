@@ -37,6 +37,10 @@ void Common::Logic::MainLogic::OnResize(uint32_t newWidth, uint32_t newHeight, H
 	renderer->OnResize(newWidth, newHeight, windowHandler);
 
 	auto scene = sceneManager->GetCurrentScene();
+
+	if (!scene->IsLoaded())
+		return;
+
 	scene->OnResize(renderer);
 }
 
@@ -53,13 +57,20 @@ void Common::Logic::MainLogic::OnLostFocus(HWND windowHandler)
 void Common::Logic::MainLogic::Update()
 {
 	auto scene = sceneManager->GetCurrentScene();
+
+	if (!scene->IsLoaded())
+		return;
+
 	scene->Update();
 }
 
 void Common::Logic::MainLogic::Render()
 {
 	auto scene = sceneManager->GetCurrentScene();
-	
+
+	if (!scene->IsLoaded())
+		return;
+
 	auto commandList = renderer->StartFrame();
 	scene->RenderShadows(commandList);
 	scene->Render(commandList, renderer);
