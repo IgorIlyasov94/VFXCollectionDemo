@@ -3,10 +3,10 @@
 #include "../SceneEntity/VFXLux.h"
 #include "../SceneEntity/VFXLuxSparkles.h"
 #include "../SceneEntity/VFXLuxDistorters.h"
-#include "../../Graphics/Assets/MaterialBuilder.h"
-#include "../../Graphics/Assets/Loaders/DDSLoader.h"
-#include "../../Graphics/Assets/Generators/NoiseGenerator.h"
-#include "../../Graphics/Assets/Generators/TurbulenceMapGenerator.h"
+#include "../../../Graphics/Assets/MaterialBuilder.h"
+#include "../../../Graphics/Assets/Loaders/DDSLoader.h"
+#include "../../../Graphics/Assets/Generators/NoiseGenerator.h"
+#include "../../../Graphics/Assets/Generators/TurbulenceMapGenerator.h"
 
 using namespace DirectX;
 using namespace Graphics::Assets;
