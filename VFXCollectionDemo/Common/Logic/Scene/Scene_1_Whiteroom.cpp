@@ -1,5 +1,5 @@
 #include "Scene_1_Whiteroom.h"
-#include "../../Graphics/Assets/Loaders/OBJLoader.h"
+#include "../../../Graphics/Assets/Loaders/OBJLoader.h"
 #include "../../../Graphics/Assets/MaterialBuilder.h"
 #include "../../../Graphics/Assets/RaytracingObjectBuilder.h"
 #include "../../../Graphics/Assets/Loaders/DDSLoader.h"
