@@ -30,7 +30,7 @@
 # Building from source:
 1. Requirements
    - Windows 10/11 x64
-   - Visual Studio 2022 with the "Desktop development with C++" workload, MSVC v143, Windows SDK and the "C++ ATL for latest v143 build tools" component
+   - Visual Studio 2022 with the "Desktop development with C++" workload, MSVC v143 and Windows SDK
    - GPU with Direct3D 12 feature level 12_0 and Shader Model 6.5; the Whiteroom scene requires DXR (hardware raytracing)
 2. Get the sources
    - Clone the repository.
