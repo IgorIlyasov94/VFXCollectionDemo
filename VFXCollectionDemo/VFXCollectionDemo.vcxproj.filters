@@ -78,6 +78,9 @@
     <ClCompile Include="Main.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
     <ClCompile Include="Common\Application.cpp">
       <Filter>Исходные файлы\Common</Filter>
     </ClCompile>
@@ -240,6 +243,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Includes.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="Common\Application.h">
