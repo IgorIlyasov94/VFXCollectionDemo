@@ -631,7 +631,7 @@ void Common::Logic::Scene::Scene_1_WhiteRoom::LoadMesh(std::filesystem::path fil
 {
 	auto loadCache = std::filesystem::exists(fileCachePath);
 
-	if (loadCache)
+	if (loadCache && std::filesystem::exists(filePath))
 	{
 		auto mainFileTimestamp = std::filesystem::last_write_time(filePath);
 		auto cacheFileTimestamp = std::filesystem::last_write_time(fileCachePath);
