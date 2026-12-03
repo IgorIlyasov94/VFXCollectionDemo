@@ -30,7 +30,9 @@ Graphics::DescriptorAllocation Graphics::DescriptorManager::Allocate(DescriptorT
 		gpuPtr = descriptor.offset.gpuBase;
 
 		descriptor.offset.base += descriptor.incrementSize;
-		descriptor.offset.gpuBase += descriptor.incrementSize;
+
+		if (descriptor.offset.gpuBase != 0ull)
+			descriptor.offset.gpuBase += descriptor.incrementSize;
 	}
 	else
 	{
@@ -51,7 +53,7 @@ Graphics::DescriptorAllocation Graphics::DescriptorManager::Allocate(DescriptorT
 
 void Graphics::DescriptorManager::Deallocate(DescriptorType type, const DescriptorAllocation& allocation)
 {
-	if (allocation.cpuDescriptor.ptr == 0ull || allocation.gpuDescriptor.ptr == 0ull)
+	if (allocation.cpuDescriptor.ptr == 0ull)
 		return;
 
 	auto& descriptor = descriptors[type];
@@ -83,7 +85,8 @@ void Graphics::DescriptorManager::CreateDescriptor(ID3D12Device* device, uint32_
 	Descriptor descriptor{};
 	descriptor.heap = heap;
 	descriptor.offset.base = heap->GetCPUDescriptorHandleForHeapStart().ptr;
-	descriptor.offset.gpuBase = heap->GetGPUDescriptorHandleForHeapStart().ptr;
+	descriptor.offset.gpuBase = (desc.Flags & D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE) ?
+		heap->GetGPUDescriptorHandleForHeapStart().ptr : 0ull;
 	descriptor.incrementSize = device->GetDescriptorHandleIncrementSize(desc.Type);
 
 	descriptors.insert({ type , descriptor });
