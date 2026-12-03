@@ -7,7 +7,7 @@
 #include <dxgi1_6.h>
 #include <d3dcompiler.h>
 #include <dxcapi.h>
-#include <atlbase.h>
+#include <wrl/client.h>
 #include <d3d12shader.h>
 
 #include <DirectXMath.h>

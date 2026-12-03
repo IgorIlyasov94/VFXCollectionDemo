@@ -1,5 +1,7 @@
 #include "HLSLLoader.h"
 
+using Microsoft::WRL::ComPtr;
+
 D3D12_SHADER_BYTECODE Graphics::Assets::Loaders::HLSLLoader::Load(const std::filesystem::path& filePath, ShaderType type,
 	ShaderVersion version, const std::vector<DxcDefine>& defines)
 {
@@ -28,8 +30,8 @@ D3D12_SHADER_BYTECODE Graphics::Assets::Loaders::HLSLLoader::Load(const std::fil
 	if (loadCache)
 		return LoadCache(filePathCache);
 
-	CComPtr<IDxcUtils> dxcUtils;
-	CComPtr<IDxcCompiler3> dxCompiler;
+	ComPtr<IDxcUtils> dxcUtils;
+	ComPtr<IDxcCompiler3> dxCompiler;
 	HRESULT hrStatus;
 	hrStatus = DxcCreateInstance(CLSID_DxcUtils, IID_PPV_ARGS(&dxcUtils));
 	hrStatus = DxcCreateInstance(CLSID_DxcCompiler, IID_PPV_ARGS(&dxCompiler));
@@ -54,11 +56,11 @@ D3D12_SHADER_BYTECODE Graphics::Assets::Loaders::HLSLLoader::Load(const std::fil
 
 	const auto definesPtr = defines.size() > 0u ? defines.data() : nullptr;
 
-	CComPtr<IDxcCompilerArgs> args;
+	ComPtr<IDxcCompilerArgs> args;
 	hrStatus = dxcUtils->BuildArguments(fileName, L"main", shaderProfile.c_str(), arguments.data(),
 		static_cast<uint32_t>(arguments.size()), definesPtr, static_cast<uint32_t>(defines.size()), &args);
 	
-	CComPtr<IDxcBlobEncoding> shaderText = nullptr;
+	ComPtr<IDxcBlobEncoding> shaderText = nullptr;
 	hrStatus = dxcUtils->LoadFile(filePath.c_str(), nullptr, &shaderText);
 
 	DxcBuffer sourceBuffer{};
@@ -66,12 +68,12 @@ D3D12_SHADER_BYTECODE Graphics::Assets::Loaders::HLSLLoader::Load(const std::fil
 	sourceBuffer.Size = shaderText->GetBufferSize();
 	sourceBuffer.Encoding = DXC_CP_ACP;
 
-	CustomIncludeHandler customIncludeHandler(filePath, dxcUtils.p);
+	CustomIncludeHandler customIncludeHandler(filePath, dxcUtils.Get());
 
-	CComPtr<IDxcResult> result;
+	ComPtr<IDxcResult> result;
 	hrStatus = dxCompiler->Compile(&sourceBuffer, args->GetArguments(), args->GetCount(), &customIncludeHandler, IID_PPV_ARGS(&result));
 
-	CComPtr<IDxcBlobUtf8> errorBuffer = nullptr;
+	ComPtr<IDxcBlobUtf8> errorBuffer = nullptr;
 	hrStatus = result->GetOutput(DXC_OUT_ERRORS, IID_PPV_ARGS(&errorBuffer), nullptr);
 
 	result->GetStatus(&hrStatus);
@@ -95,7 +97,7 @@ D3D12_SHADER_BYTECODE Graphics::Assets::Loaders::HLSLLoader::Load(const std::fil
 		return {};
 	}
 
-	CComPtr<IDxcBlob> shaderBytecode;
+	ComPtr<IDxcBlob> shaderBytecode;
 	result->GetOutput(DXC_OUT_OBJECT, IID_PPV_ARGS(&shaderBytecode), nullptr);
 
 	auto bufferSize = shaderBytecode->GetBufferSize();
@@ -114,7 +116,7 @@ D3D12_SHADER_BYTECODE Graphics::Assets::Loaders::HLSLLoader::Load(const std::fil
 	SaveCache(filePathCache, bytecode);
 
 #ifdef _DEBUG
-	SavePDB(filePath, result.p);
+	SavePDB(filePath, result.Get());
 #endif
 
 	return bytecode;
@@ -202,8 +204,8 @@ void Graphics::Assets::Loaders::HLSLLoader::SaveCache(const std::filesystem::pat
 
 void Graphics::Assets::Loaders::HLSLLoader::SavePDB(const std::filesystem::path& shaderPath, IDxcResult* result)
 {
-	CComPtr<IDxcBlob> debugData;
-	CComPtr<IDxcBlobUtf16> debugDataPath;
+	ComPtr<IDxcBlob> debugData;
+	ComPtr<IDxcBlobUtf16> debugDataPath;
 	result->GetOutput(DXC_OUT_PDB, IID_PPV_ARGS(&debugData), &debugDataPath);
 
 	std::ofstream hlslFile(debugDataPath->GetStringPointer(), std::ios::binary);
@@ -220,7 +222,7 @@ Graphics::Assets::Loaders::HLSLLoader::CustomIncludeHandler::CustomIncludeHandle
 HRESULT STDMETHODCALLTYPE Graphics::Assets::Loaders::HLSLLoader::CustomIncludeHandler::LoadSource(_In_ LPCWSTR pFilename,
 	_COM_Outptr_result_maybenull_ IDxcBlob** ppIncludeSource)
 {
-	CComPtr<IDxcBlobEncoding> pEncoding;
+	ComPtr<IDxcBlobEncoding> pEncoding;
 	std::filesystem::path currentPath = std::filesystem::current_path();
 	std::filesystem::path absolutePathPart = std::filesystem::path(_filePath).remove_filename();
 
@@ -242,14 +244,14 @@ HRESULT STDMETHODCALLTYPE Graphics::Assets::Loaders::HLSLLoader::CustomIncludeHa
 	if (includedFiles.find(path) != includedFiles.end())
 	{
 		static const char nullStr[] = " ";
-		_utils->CreateBlobFromPinned(nullStr, ARRAYSIZE(nullStr), DXC_CP_ACP, &pEncoding.p);
+		_utils->CreateBlobFromPinned(nullStr, ARRAYSIZE(nullStr), DXC_CP_ACP, &pEncoding);
 		*ppIncludeSource = pEncoding.Detach();
 		return S_OK;
 	}
 
 	auto filename = path.wstring();
 
-	HRESULT hr = _utils->LoadFile(filename.c_str(), nullptr, &pEncoding.p);
+	HRESULT hr = _utils->LoadFile(filename.c_str(), nullptr, &pEncoding);
 	if (SUCCEEDED(hr))
 	{
 		includedFiles.insert(path);
