@@ -17,22 +17,7 @@ Graphics::DirectX12Renderer::DirectX12Renderer(const RECT& windowPlacement, HWND
 
 Graphics::DirectX12Renderer::~DirectX12Renderer()
 {
-#ifdef _DEBUG
-    ID3D12Debug* _debug{};
-    D3D12GetDebugInterface(IID_PPV_ARGS(&_debug));
-    _debug->EnableDebugLayer();
-
-    ID3D12DebugDevice* _debugDevice{};
-    device->QueryInterface(IID_PPV_ARGS(&_debugDevice));
-    _debugDevice->ReportLiveDeviceObjects(D3D12_RLDO_DETAIL);
-#endif
-
     WaitForGPU(commandQueueId);
-
-#ifdef _DEBUG
-    _debugDevice->Release();
-    _debug->Release();
-#endif
 
     for (auto& buffer : backBuffers)
         buffer->Release();
@@ -51,7 +36,17 @@ Graphics::DirectX12Renderer::~DirectX12Renderer()
 
     CloseHandle(fenceEvent);
 
+#ifdef _DEBUG
+    ID3D12DebugDevice* debugDevice{};
+    device->QueryInterface(IID_PPV_ARGS(&debugDevice));
+#endif
+
     device->Release();
+
+#ifdef _DEBUG
+    debugDevice->ReportLiveDeviceObjects(D3D12_RLDO_DETAIL | D3D12_RLDO_IGNORE_INTERNAL);
+    debugDevice->Release();
+#endif
 }
 
 bool Graphics::DirectX12Renderer::ToggleFullscreen()
