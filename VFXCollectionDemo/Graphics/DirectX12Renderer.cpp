@@ -10,7 +10,7 @@ Graphics::DirectX12Renderer::DirectX12Renderer(const RECT& windowPlacement, HWND
     currentHeight = windowPlacement.bottom - windowPlacement.top;
 
     backBuffers.fill(nullptr);
-    fenceValues.fill(0u);
+    fenceValues.fill(1u);
 
     CreateGPUResources(currentWidth, currentHeight, windowHandler);
 }
@@ -297,7 +297,7 @@ void Graphics::DirectX12Renderer::CreateGPUResources(uint32_t width, uint32_t he
     if (resourceManager == nullptr)
         resourceManager = new Resources::ResourceManager(descriptorManager, bufferManager, textureManager);
 
-    device->CreateFence(fenceValues[bufferIndex], D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&fence));
+    device->CreateFence(0u, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&fence));
     fenceEvent = CreateEvent(nullptr, false, false, nullptr);
 
     for (uint32_t backBufferId = 0u; backBufferId < BACK_BUFFER_NUMBER; backBufferId++)
