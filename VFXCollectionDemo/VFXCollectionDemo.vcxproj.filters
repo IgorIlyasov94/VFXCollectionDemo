@@ -438,4 +438,9 @@
       <Filter>Файлы заголовков\Common\Logic\SceneEntity</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="VFXCollectionDemo.manifest">
+      <Filter>Файлы ресурсов</Filter>
+    </Manifest>
+  </ItemGroup>
 </Project>

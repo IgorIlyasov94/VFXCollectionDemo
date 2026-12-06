@@ -1,52 +1,83 @@
 #include "Window.h"
 
-Common::Window::Window(HINSTANCE instance, int cmdShow, const RECT& initialPlacement, bool fullscreen, WNDPROC windowProc)
+namespace
 {
-	WNDCLASSEX windowClass{};
+	constexpr auto WINDOW_CLASS_NAME = L"VFX Collection Demo";
+	constexpr auto WINDOW_TITLE_NAME = L"VFX Collection Demo";
+	constexpr DWORD WINDOW_EX_STYLES = WS_EX_APPWINDOW | WS_EX_NOREDIRECTIONBITMAP;
 
-	auto windowClassName = L"VFX Collection Demo";
-	auto windowTitleName = L"VFX Collection Demo";
+	void RegisterWindowClass(HINSTANCE instance, WNDPROC windowProc)
+	{
+		WNDCLASSEX windowClass{};
+		windowClass.cbSize = sizeof(WNDCLASSEX);
+		windowClass.style = CS_HREDRAW | CS_VREDRAW;
+		windowClass.lpfnWndProc = windowProc;
+		windowClass.hInstance = instance;
+		windowClass.hIcon = LoadIcon(instance, IDI_APPLICATION);
+		windowClass.hCursor = LoadCursor(nullptr, IDC_ARROW);
+		windowClass.lpszClassName = WINDOW_CLASS_NAME;
+		windowClass.hIconSm = LoadIcon(instance, IDI_APPLICATION);
+		windowClass.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
 
-	windowClass.cbSize = sizeof(WNDCLASSEX);
-	windowClass.style = CS_HREDRAW | CS_VREDRAW;
-	windowClass.lpfnWndProc = windowProc;
-	windowClass.hInstance = instance;
-	windowClass.hIcon = LoadIcon(instance, IDI_APPLICATION);
-	windowClass.hCursor = LoadCursor(nullptr, IDC_ARROW);
-	windowClass.lpszClassName = windowClassName;
-	windowClass.hIconSm = LoadIcon(windowClass.hInstance, IDI_APPLICATION);
-	windowClass.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+		RegisterClassEx(&windowClass);
+	}
 
-	RegisterClassEx(&windowClass);
+	HWND CreateMainWindow(HINSTANCE instance, const RECT& clientPlacement)
+	{
+		return CreateWindowEx(WINDOW_EX_STYLES, WINDOW_CLASS_NAME, WINDOW_TITLE_NAME,
+			Common::Window::WINDOW_STYLES, clientPlacement.left, clientPlacement.top, 0, 0,
+			nullptr, nullptr, instance, nullptr);
+	}
 
-	RECT adjustedPlacement = initialPlacement;
-	AdjustWindowRectEx(&adjustedPlacement, WINDOW_STYLES, false, WINDOW_EX_STYLES);
+	void PlaceMainWindow(HWND windowHandler, const RECT& clientPlacement)
+	{
+		auto dpi = static_cast<int>(GetDpiForWindow(windowHandler));
 
-	int initialX = adjustedPlacement.left;
-	int initialY = adjustedPlacement.top;
-	int initialWidth = adjustedPlacement.right - adjustedPlacement.left;
-	int initialHeight = adjustedPlacement.bottom - adjustedPlacement.top;
+		RECT windowPlacement
+		{
+			MulDiv(clientPlacement.left, dpi, USER_DEFAULT_SCREEN_DPI),
+			MulDiv(clientPlacement.top, dpi, USER_DEFAULT_SCREEN_DPI),
+			MulDiv(clientPlacement.right, dpi, USER_DEFAULT_SCREEN_DPI),
+			MulDiv(clientPlacement.bottom, dpi, USER_DEFAULT_SCREEN_DPI)
+		};
 
-	windowHandler = CreateWindowEx(WINDOW_EX_STYLES, windowClassName, windowTitleName, WINDOW_STYLES,
-		initialX, initialY, initialWidth, initialHeight, nullptr, nullptr, instance, nullptr);
+		AdjustWindowRectExForDpi(&windowPlacement, Common::Window::WINDOW_STYLES, false, WINDOW_EX_STYLES, dpi);
 
-	ShowWindow(windowHandler, cmdShow);
-	UpdateWindow(windowHandler);
+		SetWindowPos(windowHandler, nullptr, windowPlacement.left, windowPlacement.top,
+			windowPlacement.right - windowPlacement.left, windowPlacement.bottom - windowPlacement.top,
+			SWP_NOZORDER | SWP_NOACTIVATE);
+	}
 
-	SetForegroundWindow(windowHandler);
-	SetFocus(windowHandler);
+	void ShowMainWindow(HWND windowHandler, int cmdShow)
+	{
+		ShowWindow(windowHandler, cmdShow);
+		UpdateWindow(windowHandler);
 
-	ShowCursor(true);
+		SetForegroundWindow(windowHandler);
+		SetFocus(windowHandler);
 
-	isFullscreen = fullscreen;
+		ShowCursor(true);
+	}
+}
+
+Common::Window::Window(HINSTANCE instance, int cmdShow, const RECT& initialPlacement, WNDPROC windowProc)
+	: windowHandler{}
+{
+	RegisterWindowClass(instance, windowProc);
+
+	windowHandler = CreateMainWindow(instance, initialPlacement);
+
+	PlaceMainWindow(windowHandler, initialPlacement);
+
+	ShowMainWindow(windowHandler, cmdShow);
 }
 
 Common::Window::~Window()
 {
-
+	DestroyWindow(windowHandler);
 }
 
-HWND Common::Window::GetHandler()
+HWND Common::Window::GetHandler() const
 {
 	return windowHandler;
 }

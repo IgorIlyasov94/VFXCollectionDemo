@@ -10,22 +10,17 @@ Common::ProcessHandler::~ProcessHandler()
 
 }
 
-int Common::ProcessHandler::Run(Logic::MainLogic* mainLogic)
+int Common::ProcessHandler::Run(Logic::MainLogic* mainLogic, HWND windowHandler)
 {
 	MSG message{};
 
 	for (;;)
 	{
-		for (;;)
-		{
-			if (mainLogic != nullptr && mainLogic->NeedBackgroundUpdate())
-			{
-				if (!PeekMessage(&message, nullptr, 0, 0, PM_REMOVE))
-					break;
-			}
-			else
-				GetMessage(&message, nullptr, 0, 0);
+		if (!mainLogic->NeedBackgroundUpdate())
+			WaitMessage();
 
+		while (PeekMessage(&message, nullptr, 0, 0, PM_REMOVE))
+		{
 			if (message.message == WM_QUIT)
 				return static_cast<int>(message.wParam);
 
@@ -33,8 +28,13 @@ int Common::ProcessHandler::Run(Logic::MainLogic* mainLogic)
 			DispatchMessage(&message);
 		}
 
-		mainLogic->Update();
-	}
+		if (IsIconic(windowHandler))
+		{
+			WaitMessage();
+			continue;
+		}
 
-	return static_cast<int>(message.wParam);
+		mainLogic->Update();
+		mainLogic->Render();
+	}
 }

@@ -22,7 +22,6 @@ namespace Common
 		Application& operator=(const Application&) = delete;
 		Application& operator=(Application&&) = delete;
 
-		WindowProcedure* procedure;
 		Window* window;
 		Logic::MainLogic* mainLogic;
 	};
