@@ -20,5 +20,5 @@ Common::Application::~Application()
 int Common::Application::Run()
 {
 	ProcessHandler processHandler{};
-	return processHandler.Run(mainLogic);
+	return processHandler.Run(mainLogic, window->GetHandler());
 }

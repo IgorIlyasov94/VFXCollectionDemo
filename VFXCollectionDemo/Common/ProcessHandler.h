@@ -11,7 +11,7 @@ namespace Common
 		ProcessHandler();
 		~ProcessHandler();
 
-		int Run(Logic::MainLogic* mainLogic);
+		int Run(Logic::MainLogic* mainLogic, HWND windowHandler);
 
 	private:
 		ProcessHandler(const ProcessHandler&) = delete;

@@ -10,7 +10,7 @@ Common::ProcessHandler::~ProcessHandler()
 
 }
 
-int Common::ProcessHandler::Run(Logic::MainLogic* mainLogic)
+int Common::ProcessHandler::Run(Logic::MainLogic* mainLogic, HWND windowHandler)
 {
 	MSG message{};
 
@@ -26,6 +26,12 @@ int Common::ProcessHandler::Run(Logic::MainLogic* mainLogic)
 
 			TranslateMessage(&message);
 			DispatchMessage(&message);
+		}
+
+		if (IsIconic(windowHandler))
+		{
+			WaitMessage();
+			continue;
 		}
 
 		mainLogic->Update();
