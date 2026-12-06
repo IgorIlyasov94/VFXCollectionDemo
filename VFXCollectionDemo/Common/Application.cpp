@@ -5,7 +5,7 @@ Common::Application::Application(HINSTANCE instance, int cmdShow)
 {
 	RECT initialPlacement{ 20, 50, 1024, 768 };
 
-	window = new Window(instance, cmdShow, initialPlacement, false, &WindowProcedure);
+	window = new Window(instance, cmdShow, initialPlacement, &WindowProcedure);
 	mainLogic = new Logic::MainLogic(initialPlacement, window->GetHandler(), false);
 
 	SetWindowLongPtr(window->GetHandler(), GWLP_USERDATA, reinterpret_cast<LONG_PTR>(mainLogic));
