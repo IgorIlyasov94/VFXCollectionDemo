@@ -1,5 +1,6 @@
 #include "WindowProcedure.h"
 #include "Window.h"
+#include "Logic/MainLogic.h"
 
 namespace
 {
@@ -113,33 +114,12 @@ namespace
 	}
 }
 
-WNDPROC Common::WindowProcedure::Get()
+LRESULT CALLBACK Common::WindowProcedure(HWND windowHandler, UINT message, WPARAM wParam, LPARAM lParam)
 {
-	return &Procedure;
-}
-
-void Common::WindowProcedure::CreateMenuBar(HWND windowHandler)
-{
-	HMENU menuBar = CreateMenu();
-	AppendMenuW(menuBar, MF_SEPARATOR, 0, nullptr);
-	SetMenu(windowHandler, menuBar);
-}
-
-LRESULT Common::WindowProcedure::Procedure(HWND windowHandler, UINT message, WPARAM wParam, LPARAM lParam)
-{
-	auto mainLogic = reinterpret_cast<Logic::MainLogic*>(GetWindowLongPtr(windowHandler, GWLP_USERDATA));
+	auto mainLogic = reinterpret_cast<MainLogic*>(GetWindowLongPtr(windowHandler, GWLP_USERDATA));
 
 	switch (message)
 	{
-		//case WM_CREATE:
-		//{
-		//	LPCREATESTRUCT createStruct = reinterpret_cast<LPCREATESTRUCT>(lParam);
-		//	SetWindowLongPtr(windowHandler, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(createStruct->lpCreateParams));
-		//
-		//	CreateMenuBar(windowHandler);
-		//
-		//	return 0;
-		//}
 		case WM_SYSKEYDOWN:
 			if (OnSysKeyDown(mainLogic, windowHandler, wParam, lParam))
 				return 0;

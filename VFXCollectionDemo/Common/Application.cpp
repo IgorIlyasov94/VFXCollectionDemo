@@ -5,8 +5,7 @@ Common::Application::Application(HINSTANCE instance, int cmdShow)
 {
 	RECT initialPlacement{ 20, 50, 1024, 768 };
 
-	procedure = new WindowProcedure();
-	window = new Window(instance, cmdShow, initialPlacement, false, procedure->Get());
+	window = new Window(instance, cmdShow, initialPlacement, false, &WindowProcedure);
 	mainLogic = new Logic::MainLogic(initialPlacement, window->GetHandler(), false);
 
 	SetWindowLongPtr(window->GetHandler(), GWLP_USERDATA, reinterpret_cast<LONG_PTR>(mainLogic));
@@ -15,7 +14,6 @@ Common::Application::Application(HINSTANCE instance, int cmdShow)
 Common::Application::~Application()
 {
 	delete mainLogic;
-	delete procedure;
 	delete window;
 }
 
