@@ -9,6 +9,7 @@ namespace
 	constexpr LPARAM ALT_DOWN_FLAG = 1ll << 29;
 	constexpr LPARAM KEY_REPEAT_FLAG = 1ll << 30;
 
+	bool isFullscreen = false;
 	bool isSizing = false;
 	uint32_t appliedWidth = 0u;
 	uint32_t appliedHeight = 0u;
@@ -56,17 +57,19 @@ namespace
 		ShowWindow(windowHandler, SW_NORMAL);
 	}
 
-	bool OnSysKeyDown(MainLogic* mainLogic, HWND windowHandler, WPARAM wParam, LPARAM lParam)
+	bool OnSysKeyDown(HWND windowHandler, WPARAM wParam, LPARAM lParam)
 	{
 		auto isAltEnter = wParam == VK_RETURN && (lParam & ALT_DOWN_FLAG) != 0;
 
 		if (!isAltEnter)
 			return false;
 
-		if (mainLogic == nullptr || (lParam & KEY_REPEAT_FLAG) != 0)
+		if ((lParam & KEY_REPEAT_FLAG) != 0)
 			return true;
 
-		if (mainLogic->ToggleFullscreen())
+		isFullscreen = !isFullscreen;
+
+		if (isFullscreen)
 			EnterFullscreen(windowHandler);
 		else
 			ExitFullscreen(windowHandler);
@@ -111,14 +114,9 @@ namespace
 		ApplySize(mainLogic, windowHandler, pendingWidth, pendingHeight);
 	}
 
-	bool IsBorderless(HWND windowHandler)
-	{
-		return (GetWindowLong(windowHandler, GWL_STYLE) & WS_CAPTION) == 0;
-	}
-
 	void OnDpiChanged(HWND windowHandler, LPARAM lParam)
 	{
-		if (IsBorderless(windowHandler))
+		if (isFullscreen)
 			return;
 
 		const auto& suggestedRect = *reinterpret_cast<const RECT*>(lParam);
@@ -153,7 +151,7 @@ LRESULT CALLBACK Common::WindowProcedure(HWND windowHandler, UINT message, WPARA
 	switch (message)
 	{
 		case WM_SYSKEYDOWN:
-			if (OnSysKeyDown(mainLogic, windowHandler, wParam, lParam))
+			if (OnSysKeyDown(windowHandler, wParam, lParam))
 				return 0;
 
 			return DefWindowProc(windowHandler, message, wParam, lParam);
@@ -192,18 +190,6 @@ LRESULT CALLBACK Common::WindowProcedure(HWND windowHandler, UINT message, WPARA
 
 		case WM_PAINT:
 			OnPaint(mainLogic, windowHandler);
-			return 0;
-
-		case WM_SETFOCUS:
-			if (mainLogic != nullptr)
-				mainLogic->OnSetFocus(windowHandler);
-
-			return 0;
-
-		case WM_KILLFOCUS:
-			if (mainLogic != nullptr)
-				mainLogic->OnLostFocus(windowHandler);
-
 			return 0;
 
 		case WM_CLOSE:
