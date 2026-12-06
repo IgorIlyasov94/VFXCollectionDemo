@@ -24,15 +24,28 @@ namespace
 
 	HWND CreateMainWindow(HINSTANCE instance, const RECT& clientPlacement)
 	{
-		RECT windowPlacement = clientPlacement;
-		AdjustWindowRectEx(&windowPlacement, Common::Window::WINDOW_STYLES, false, WINDOW_EX_STYLES);
-
-		auto width = windowPlacement.right - windowPlacement.left;
-		auto height = windowPlacement.bottom - windowPlacement.top;
-
 		return CreateWindowEx(WINDOW_EX_STYLES, WINDOW_CLASS_NAME, WINDOW_TITLE_NAME,
-			Common::Window::WINDOW_STYLES, windowPlacement.left, windowPlacement.top, width, height,
+			Common::Window::WINDOW_STYLES, clientPlacement.left, clientPlacement.top, 0, 0,
 			nullptr, nullptr, instance, nullptr);
+	}
+
+	void PlaceMainWindow(HWND windowHandler, const RECT& clientPlacement)
+	{
+		auto dpi = static_cast<int>(GetDpiForWindow(windowHandler));
+
+		RECT windowPlacement
+		{
+			MulDiv(clientPlacement.left, dpi, USER_DEFAULT_SCREEN_DPI),
+			MulDiv(clientPlacement.top, dpi, USER_DEFAULT_SCREEN_DPI),
+			MulDiv(clientPlacement.right, dpi, USER_DEFAULT_SCREEN_DPI),
+			MulDiv(clientPlacement.bottom, dpi, USER_DEFAULT_SCREEN_DPI)
+		};
+
+		AdjustWindowRectExForDpi(&windowPlacement, Common::Window::WINDOW_STYLES, false, WINDOW_EX_STYLES, dpi);
+
+		SetWindowPos(windowHandler, nullptr, windowPlacement.left, windowPlacement.top,
+			windowPlacement.right - windowPlacement.left, windowPlacement.bottom - windowPlacement.top,
+			SWP_NOZORDER | SWP_NOACTIVATE);
 	}
 
 	void ShowMainWindow(HWND windowHandler, int cmdShow)
@@ -53,6 +66,8 @@ Common::Window::Window(HINSTANCE instance, int cmdShow, const RECT& initialPlace
 	RegisterWindowClass(instance, windowProc);
 
 	windowHandler = CreateMainWindow(instance, initialPlacement);
+
+	PlaceMainWindow(windowHandler, initialPlacement);
 
 	ShowMainWindow(windowHandler, cmdShow);
 }

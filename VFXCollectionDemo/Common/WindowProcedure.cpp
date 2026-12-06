@@ -111,6 +111,23 @@ namespace
 		ApplySize(mainLogic, windowHandler, pendingWidth, pendingHeight);
 	}
 
+	bool IsBorderless(HWND windowHandler)
+	{
+		return (GetWindowLong(windowHandler, GWL_STYLE) & WS_CAPTION) == 0;
+	}
+
+	void OnDpiChanged(HWND windowHandler, LPARAM lParam)
+	{
+		if (IsBorderless(windowHandler))
+			return;
+
+		const auto& suggestedRect = *reinterpret_cast<const RECT*>(lParam);
+
+		SetWindowPos(windowHandler, nullptr, suggestedRect.left, suggestedRect.top,
+			suggestedRect.right - suggestedRect.left, suggestedRect.bottom - suggestedRect.top,
+			SWP_NOZORDER | SWP_NOACTIVATE);
+	}
+
 	void UpdateAndRender(MainLogic* mainLogic)
 	{
 		if (mainLogic == nullptr)
@@ -164,6 +181,10 @@ LRESULT CALLBACK Common::WindowProcedure(HWND windowHandler, UINT message, WPARA
 
 		case WM_EXITSIZEMOVE:
 			OnExitSizeMove(mainLogic, windowHandler);
+			return 0;
+
+		case WM_DPICHANGED:
+			OnDpiChanged(windowHandler, lParam);
 			return 0;
 
 		case WM_ERASEBKGND:
