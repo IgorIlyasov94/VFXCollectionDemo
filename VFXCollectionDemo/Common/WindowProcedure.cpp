@@ -97,6 +97,13 @@ namespace
 			ApplySize(mainLogic, windowHandler, pendingWidth, pendingHeight);
 	}
 
+	void OnEnterSizeMove(HWND windowHandler)
+	{
+		isSizing = true;
+
+		InvalidateRect(windowHandler, nullptr, false);
+	}
+
 	void OnExitSizeMove(MainLogic* mainLogic, HWND windowHandler)
 	{
 		isSizing = false;
@@ -111,6 +118,14 @@ namespace
 
 		mainLogic->Update();
 		mainLogic->Render();
+	}
+
+	void OnPaint(MainLogic* mainLogic, HWND windowHandler)
+	{
+		if (isSizing)
+			UpdateAndRender(mainLogic);
+		else
+			ValidateRect(windowHandler, nullptr);
 	}
 }
 
@@ -144,7 +159,7 @@ LRESULT CALLBACK Common::WindowProcedure(HWND windowHandler, UINT message, WPARA
 			return 0;
 
 		case WM_ENTERSIZEMOVE:
-			isSizing = true;
+			OnEnterSizeMove(windowHandler);
 			return 0;
 
 		case WM_EXITSIZEMOVE:
@@ -152,11 +167,10 @@ LRESULT CALLBACK Common::WindowProcedure(HWND windowHandler, UINT message, WPARA
 			return 0;
 
 		case WM_ERASEBKGND:
-			UpdateAndRender(mainLogic);
 			return 1;
 
 		case WM_PAINT:
-			UpdateAndRender(mainLogic);
+			OnPaint(mainLogic, windowHandler);
 			return 0;
 
 		case WM_SETFOCUS:
