@@ -8,8 +8,8 @@ namespace Common
 	class WindowProcedure final
 	{
 	public:
-		WindowProcedure();
-		~WindowProcedure();
+		WindowProcedure() = default;
+		~WindowProcedure() = default;
 
 		WNDPROC Get();
 
