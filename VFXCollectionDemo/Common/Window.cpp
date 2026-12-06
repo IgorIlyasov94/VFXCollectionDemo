@@ -72,6 +72,11 @@ Common::Window::Window(HINSTANCE instance, int cmdShow, const RECT& initialPlace
 	ShowMainWindow(windowHandler, cmdShow);
 }
 
+Common::Window::~Window()
+{
+	DestroyWindow(windowHandler);
+}
+
 HWND Common::Window::GetHandler() const
 {
 	return windowHandler;

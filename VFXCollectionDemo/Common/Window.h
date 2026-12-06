@@ -8,7 +8,7 @@ namespace Common
 	{
 	public:
 		Window(HINSTANCE instance, int cmdShow, const RECT& initialPlacement, WNDPROC windowProc);
-		~Window() = default;
+		~Window();
 
 		HWND GetHandler() const;
 

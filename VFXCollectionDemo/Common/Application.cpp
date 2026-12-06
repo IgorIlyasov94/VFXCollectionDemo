@@ -17,6 +17,8 @@ Common::Application::Application(HINSTANCE instance, int cmdShow)
 
 Common::Application::~Application()
 {
+	SetWindowLongPtr(window->GetHandler(), GWLP_USERDATA, 0);
+
 	delete mainLogic;
 	delete window;
 }
